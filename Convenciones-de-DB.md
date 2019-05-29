@@ -4,8 +4,8 @@
 -----
 - Todos los nombres de tablas, campos, FK's, etc, y los mensajes de error deben estar escritos en inglés.
 - Priorizar el uso de comillas dobles excepto cuando la sintaxis de SQL requiera comillas simples.
-- todas las palabras reservadas de SQL deben ir en mayúsculas
-- cualquier variable, nombre de tabla, alias, pseudónimo, nombre de campo y nombre de FK debe ir con la convención.
+- Todas las palabras reservadas de SQL deben ir en mayúsculas
+- Cualquier variable, nombre de tabla, alias, pseudónimo, nombre de campo y nombre de FK debe ir con la convención.
 - Cuidar la redacción de la sintaxis de SQL. Cada **palabra reservada** implica un **nuevo salto de línea**.
 ```sql
 SELECT captain_id INTO @captain 
@@ -57,13 +57,13 @@ ON (_captains.boat_id = _boats.boat_id AND _captains.logical_deleted = 0)
 LEFT OUTER JOIN Responsible AS _responsible
 ...
 ```
-- la **lógica** de los WHERE o SELECT se debe **desarrollar entre paréntesis**, y de preferencia cada sentencia lógica de un WHERE dentro de un único paréntesis.
+- La **lógica** de los WHERE o SELECT se debe **desarrollar entre paréntesis**, y de preferencia cada sentencia lógica de un WHERE dentro de un único paréntesis.
 ```sql
 ON (_responsible.boat_id = _boats.boat_id  AND _responsible.logical_deleted = 0) 
 WHERE (_boats.client_id = _client_id)
 AND (_boats.logical_deleted = 0);
 ```
-- cualquier conjunto de código SQL que realice una operación específica, o tenga lógica específica (como joins, wheres, etc) debe llevar algún **comentario breve** explicando su propósito. El comentario debe tener buena ortografía y estar en español.
+- Cualquier conjunto de código SQL que realice una operación específica, o tenga lógica específica (como joins, wheres, etc) debe llevar algún **comentario breve** explicando su propósito. El comentario debe tener buena ortografía y estar en español.
 ```sql
 /* Obtiene el id del capitán para modificarlo */
 SELECT captain_id INTO @captain 
@@ -89,7 +89,7 @@ IF NOT EXISTS (SELECT 1 FROM clients WHERE client_id = _client_id) THEN
 END IF;
 ```
 
-- todos los scripts que hagan DROP deben usar "IF EXISTS".
+- Todos los scripts que hagan DROP deben usar "IF EXISTS".
 ```sql
 DROP PROCEDURE IF EXISTS SP_READ_BOATS;
 ```
@@ -216,7 +216,7 @@ FROM boat_documents;
 SELECT * FROM responsible WHERE (boat_id = @boat AND logical_deleted = 0);
 ```
 
-- cada SP debe tener un comentario en la parte superior explicando brevemente la función del SP. (ej: "Trae los tipos de sockets.").
+- Cada SP debe tener un comentario en la parte superior explicando brevemente la función del SP. (ej: "Trae los tipos de sockets.").
 ```sql
 /* SP SP_READ_BOATS_BY_CLIENT: Trae todos los barcos asociados a un cliente. */
 CREATE DEFINER=`root`@`localhost` PROCEDURE `SP_READ_BOATS_BY_CLIENT`(
