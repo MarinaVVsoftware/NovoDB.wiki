@@ -222,4 +222,22 @@ SELECT * FROM responsible WHERE (boat_id = @boat AND logical_deleted = 0);
 CREATE DEFINER=`root`@`localhost` PROCEDURE `SP_READ_BOATS_BY_CLIENT`(
 ```
 
+### Store Procedure Convenciones 
+-----
+
+- Para el nombrado de un SP se sigue la siguiente fórmula de convención:
+
+```
+[SP]_[Object]_[Action][Process]
+
+ej:
+
+SP_Boats_GetBoats
+SP_Boats_GetBoatsByClient
+```
+donde:
+SP = prefijo estándar.
+Table = Objeto o Tabla que es motivo de la manipulación.
+Action = Verbo que describe la acción del SP.
+Process = Descripciones adicionales del proceso.
 
