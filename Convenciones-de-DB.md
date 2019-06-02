@@ -232,8 +232,8 @@ CREATE DEFINER=`root`@`localhost` PROCEDURE `SP_READ_BOATS_BY_CLIENT`(
 
 ej:
 
-SP_Boats_GetBoats
-SP_Boats_GetBoatsByClient
+SP_Boats_Get
+SP_Boats_GetByClient
 ```
 donde:
 SP = prefijo estándar.
